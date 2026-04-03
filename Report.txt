@@ -1,0 +1,66 @@
+/******
+Name: Dana Tran
+Assignment: Lab 2
+Date: 10/16/25
+Notes: report and reflection
+******/
+
+
+1. Reflection
+The instructions were fairly easy to follow, but the amount of files alone was quite intimidating.
+I definitely found it fun to practice thinking about everything at a macro level.
+SOLID principles had to be followed for the program to work well. It was also easier to test and change anything if I needed to.
+Overall, it also felt easy to think about scaling or adding different extensions to the program.
+I also greatly saw the benefit in having a UML diagram first.
+
+2. I believe this design showed future growth by being maintainable classes that wouldn't break other classes necessarily.
+We also used more OOD themes like inheritance across the board so that subclasses can access protected fields.
+The interface was a new theme that helped me understand the "what" of a program, so essentially what all the factories must do. There is an element of polymorphism too,
+because while all the factories had the same interfaces, there are different resources being used, so different behaviors.
+
+3. My changes to the driver were minimal. I added the stats display in terminal to show how many houses were being built.
+This meant I had to add the cycle counter, too.
+
+```
+    public static void main(String[] args) throws InterruptedException {
+
+        ArrayList<Resource> resources;
+
+        // Elemental factories
+        Factory stoneBlockProducer = new StoneBlockFactory();
+        Factory woodBlockProducer = new WoodBlockFactory();
+
+        // Crafting factories
+        HouseFactory houseBlockProducer = new HouseFactory();
+
+        Block h1;
+        int housesProduced = 0;//new cycle counter
+
+        //Infinite simulation loop CTRL + C to terminate simulation
+        while(true)
+        {
+            cycle++;//new cycle counter
+            System.out.println("\n=== CYCLE " + cycle + " ==="); //new cycle counter
+            resources = mineResource(); // Generates a list of resources
+```
+
+
+
+4. The extensions I added were the adding stats display. As I was finishing the assignment, I was naturally wondering "Okay, I'm building houses now...
+but, how many am I building?". The thought was a but simple and adding an incrementing counter was helpful to view.
+
+5. UML is attached to this repo.
+6. I have all the required java docs and extra docs. This was a challenging assignment, mosty because of how
+interconnected it is with all it's parts. I don't know that I did a stellar job connecting everything.
+My code does not have warnings and does compile.
+I would grade myself an 85/100. 
+
+***I'm editing to add that my first submission did not compile correctly and I missed it.
+Narmada helped me figure out that I didn't javac my Main.java previously, so the code was compiling on my side only because terminal Main.class was outdated. Bummer!
+So, I declared `cycle` in Main.java to fix it.
+There was a method name that was not correct, I changed that to `getHousesProduced()`.
+And lastly my interface didnt declare the exception. In HouseFactory.java changed the catch to an internal exception instead. 
+Same issue was happening in StoneBlockFactory.java and WoodBlockFactory.java. 
+
+The biggest thing I need to remember is to run `javac Main.java` though cause that's what made me miss these in the first place....
+I think this warrants a lower grade, like 75 or 80 out of 100. This made me pretty frustrated but shows the importance of remembering all the steps.
